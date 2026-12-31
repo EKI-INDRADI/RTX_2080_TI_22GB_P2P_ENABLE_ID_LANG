@@ -120,37 +120,24 @@ P2P=Enabled Latency (P2P Writes) Matrix (us)
      1   2.23   2.79
 
 NOTE: The CUDA Samples are not meant for performance measurements. Results may vary when GPU Boost is enabled.
-
-
-
-
-
-(base) ubuntu@srv-ai-rnd7:~/SSD1/DL$ cd p2p-procedure
-(base) ubuntu@srv-ai-rnd7:~/SSD1/DL/p2p-procedure$ ./tools/p2p_access
-GPU 0 -> GPU 1: YES
-GPU 1 -> GPU 0: YES
-(base) ubuntu@srv-ai-rnd7:~/SSD1/DL/p2p-procedure$ ./tools/p2p_bandwidth
-CanAccessPeer 0->1: 1, 1->0: 1
-P2P GPU0 -> GPU1: 10.271 GB/s
-P2P GPU1 -> GPU0: 10.2711 GB/s
-(base) ubuntu@srv-ai-rnd7:~/SSD1/DL/p2p-procedure$ ./tools/pcie_bandwidth
-Detected GPUs: 2
-
-====================================
-CUDA GPU ID: 0
-Name:        NVIDIA GeForce RTX 2080 Ti
-UUID:        GPU-d0a6f6d9-41e8-3d21-c640-0a023dc17e65
-PCI Bus ID:  00000000:02:00.0
-====================================
-Host -> GPU: 12.14 GB/s
-GPU -> Host: 13.1712 GB/s
-
-====================================
-CUDA GPU ID: 1
-Name:        NVIDIA GeForce RTX 2080 Ti
-UUID:        GPU-2b57d8bb-69e0-5fc9-c0b3-2d94b47a8bae
-PCI Bus ID:  00000000:03:00.0
-====================================
-Host -> GPU: 12.1757 GB/s
-GPU -> Host: 13.1726 GB/s
 ```
+
+GUIDE : 
+000_REBAR_TURING.md
+001_P2P_TURING_PROCEDURE.md
+
+
+## **5. References & Special Thanks**
+
+Special thanks to the developers and contributors behind the following projects for their research, tools, and contributions to NVIDIA GPU P2P, NVLink, and Resizable BAR support.
+
+1\. **How to Enable P2P on NVIDIA GPUs (Cinderella-Man)**\
+[https://github.com/Cinderella-Man/how-to-enable-p2p-on-nvidia-gpus](https://github.com/Cinderella-Man/how-to-enable-p2p-on-nvidia-gpus?utm_source=chatgpt.com)
+
+2\. **GeForce BAR1 Resize (Cinderella-Man)**\
+[https://github.com/Cinderella-Man/geforce-bar1-resize](https://github.com/Cinderella-Man/geforce-bar1-resize?utm_source=chatgpt.com)
+
+3\. **GeForce Dynamic BAR1 P2P (Cinderella-Man)**\
+[https://github.com/Cinderella-Man/geforce-dynbar1-p2p](https://github.com/Cinderella-Man/geforce-dynbar1-p2p?utm_source=chatgpt.com)
+
+**Thanks to all developers and contributors for making these experiments and performance improvements possible.**

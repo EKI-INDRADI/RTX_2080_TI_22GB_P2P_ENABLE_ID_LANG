@@ -123,8 +123,8 @@ NOTE: The CUDA Samples are not meant for performance measurements. Results may v
 ```
 
 GUIDE : 
-000_REBAR_TURING.md
-001_P2P_TURING_PROCEDURE.md
+000_REBAR_TURING.txt
+001_P2P_TURING_PROCEDURE.txt
 
 
 ## **5. References & Special Thanks**

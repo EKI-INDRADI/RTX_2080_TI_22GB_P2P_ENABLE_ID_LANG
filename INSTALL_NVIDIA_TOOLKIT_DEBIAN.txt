@@ -1,0 +1,128 @@
+
+----------------- SPESIFIC DIR
+mkdir -p /home/ubuntu/SSD1/CUDA_TOOLKIT/cuda-13.5
+
+wget https://developer.download.nvidia.com/compute/cuda/13.5.1/local_installers/cuda_13.5.1_linux.run
+
+sudo chmod +x cuda_13.5.1_linux.run
+sudo sh cuda_13.5.1_linux.run \
+--silent \
+--toolkit \
+--toolkitpath=/home/ubuntu/SSD1/CUDA_TOOLKIT/cuda-13.5
+
+
+
+## JANGAN CTRL+C JIKA MASIH BEKERJA
+
+Jangan langsung `Ctrl+C` dulu.
+
+Tunggu beberapa detik. Jika terminal sudah kembali ke prompt, berarti proses installer selesai.
+
+Kalau masih berhenti di situ tanpa kembali ke prompt selama beberapa menit, kirim output berikut:
+
+```bash
+ps aux | grep -E 'cuda|runfile'
+```
+
+Untuk memastikan instalasi:
+
+```bash
+ls -lh /home/ubuntu/SSD1/CUDA/cuda-13.5/bin/nvcc
+```
+
+Kalau file `nvcc` sudah ada, kita bisa lanjut verifikasi tanpa menjalankan installer ulang.
+
+
+Cek progres ukuran direktori
+du -sh /home/ubuntu/SSD1/CUDA_TOOLKIT/cuda-13.5
+
+Cek aktivitas proses
+ps -p 46550 -o pid,etime,%cpu,%mem,stat,wchan:25,cmd
+
+nano ~/.bashrc
+export CUDA_HOME=/home/ubuntu/SSD1/CUDA_TOOLKIT/cuda-13.5
+export PATH=$CUDA_HOME/bin:$PATH
+export LD_LIBRARY_PATH=$CUDA_HOME/lib64:$LD_LIBRARY_PATH
+
+source ~/.bashrc
+nvcc --version
+
+
+----------------- SPESIFIC DIR
+mkdir -p /home/ubuntu/DATA/CUDA_TOOLKIT/cuda-13.5
+
+wget https://developer.download.nvidia.com/compute/cuda/13.5.1/local_installers/cuda_13.5.1_linux.run
+
+sudo chmod +x cuda_13.5.1_linux.run
+sudo sh cuda_13.5.1_linux.run \
+--silent \
+--toolkit \
+--toolkitpath=/home/ubuntu/DATA/CUDA_TOOLKIT/cuda-13.5
+
+
+
+## JANGAN CTRL+C JIKA MASIH BEKERJA
+
+Jangan langsung `Ctrl+C` dulu.
+
+Tunggu beberapa detik. Jika terminal sudah kembali ke prompt, berarti proses installer selesai.
+
+Kalau masih berhenti di situ tanpa kembali ke prompt selama beberapa menit, kirim output berikut:
+
+```bash
+ps aux | grep -E 'cuda|runfile'
+```
+
+Untuk memastikan instalasi:
+
+```bash
+ls -lh /home/ubuntu/DATA/CUDA/cuda-13.5/bin/nvcc
+```
+
+Kalau file `nvcc` sudah ada, kita bisa lanjut verifikasi tanpa menjalankan installer ulang.
+
+
+Cek progres ukuran direktori
+du -sh /home/ubuntu/DATA/CUDA_TOOLKIT/cuda-13.5
+
+Cek aktivitas proses
+ps -p 46550 -o pid,etime,%cpu,%mem,stat,wchan:25,cmd
+
+nano ~/.bashrc
+export CUDA_HOME=/home/ubuntu/DATA/CUDA_TOOLKIT/cuda-13.5
+export PATH=$CUDA_HOME/bin:$PATH
+export LD_LIBRARY_PATH=$CUDA_HOME/lib64:$LD_LIBRARY_PATH
+
+source ~/.bashrc
+nvcc --version
+
+
+- Gunakan opsi --toolkit agar tidak menginstal driver NVIDIA.
+- Driver NVIDIA yang sudah terpasang tetap digunakan.
+- CUDA Toolkit bisa berdampingan dengan versi lain.
+- Pastikan filesystem /home/ubuntu/DATA mendukung permission dan symlink Linux.
+# ------------------------------------
+
+cd /home/ubuntu/Downloads
+
+
+wget https://developer.download.nvidia.com/compute/cuda/13.5.1/local_installers/cuda-repo-debian13-13-5-local_13.5.1-1_amd64.deb
+sudo dpkg -i cuda-repo-debian13-13-5-local_13.5.1-1_amd64.deb
+sudo cp /var/cuda-repo-debian13-13-5-local/cuda-*-keyring.gpg /usr/share/keyrings/
+sudo apt-get update
+sudo apt-get -y install cuda-toolkit-13-5
+
+
+echo 'export PATH=/usr/local/cuda-13.5/bin:$PATH' >> ~/.bashrc
+source ~/.bashrc
+nvcc --version
+
+
+nvcc --version
+```sh
+ls /usr/local/ | grep cuda
+cuda
+cuda-13
+cuda-13.5
+```
+

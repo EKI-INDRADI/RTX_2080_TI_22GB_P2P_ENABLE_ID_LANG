@@ -1,20 +1,3 @@
-BALIKIN P2P PATCH nyA KE SEMULA
-
-- REPAIR BACKUP YANG BENAR KE libcuda.so.610.57.04
-sudo cp -L /usr/lib/x86_64-linux-gnu/libcuda.so.1.original_before_patch_20261230 /usr/lib/x86_64-linux-gnu/libcuda.so.610.57.04
-sudo nano /etc/default/grub
-
-GRUB_CMDLINE_LINUX_DEFAULT="quiet intel_iommu=on iommu=pt"
-
-sudo update-grub
-sudo update-initramfs -u -k all
-sudo reboot
-
-
-
-
-
-# ================ START
 
 Periksa BIOS X99:(advanced -> PCIE)
 - Above 4G Decoding: Enabled

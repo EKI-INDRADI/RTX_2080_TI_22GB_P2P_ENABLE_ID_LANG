@@ -1,0 +1,68 @@
+Di Debian 13, kamu bisa menonaktifkan automatic update kernel, NVIDIA/driver, firmware, dan package lainnya tanpa mengganggu fungsi apt untuk update manual.
+
+Saya sarankan menonaktifkan seluruh mekanisme automatic update, bukan menghapus APT. Jadi ketika kamu menjalankan apt update atau apt upgrade sendiri, semuanya tetap berfungsi.
+1. Cek mekanisme auto-update yang aktif
+Jalankan:
+systemctl list-timers --all | grep -E 'apt|upgrade|packagekit'
+
+
+Cek juga:
+# systemctl status unattended-upgrades
+
+
+# apt list --installed 2>/dev/null | grep -E 'unattended-upgrades|packagekit'
+
+
+2. Nonaktifkan automatic update
+Jalankan:
+sudo systemctl disable --now apt-daily.timer
+sudo systemctl disable --now apt-daily-upgrade.timer
+# sudo systemctl disable --now unattended-upgrades.service
+
+
+# Jika PackageKit terpasang, nonaktifkan juga:
+# sudo systemctl disable --now packagekit.service
+
+
+Jika muncul pesan unit tidak ditemukan, berarti komponen tersebut tidak terpasang.
+3. Matikan konfigurasi APT periodic secara permanen
+Ini penting supaya konfigurasi APT tidak tetap mengizinkan periodic upgrade.
+
+Buka:
+sudo nano /etc/apt/apt.conf.d/99disable-auto-upgrades
+
+
+Isi:
+APT::Periodic::Enable "0";
+APT::Periodic::Update-Package-Lists "0";
+APT::Periodic::Download-Upgradeable-Packages "0";
+APT::Periodic::Unattended-Upgrade "0";
+APT::Periodic::AutocleanInterval "0";
+
+
+Simpan dengan Ctrl+O, Enter, lalu Ctrl+X.
+
+Konfigurasi bernomor 99 menjadi override lokal untuk pengaturan periodic sebelumnya. Debian mendokumentasikan mekanisme ini di Debian Periodic Updates.
+4. Verifikasi
+Jalankan:
+systemctl list-timers --all | grep -E 'apt-daily|upgrade'
+
+
+apt-config dump | grep 'APT::Periodic'
+
+
+Pastikan seluruh nilai periodic adalah 0 dan timer APT berstatus inactive.
+5. Apa yang akan terdampak?
+Komponen	Automatic update
+Linux Kernel	Nonaktif
+NVIDIA Driver	Nonaktif
+Mesa / Nouveau	Nonaktif
+Firmware	Nonaktif
+System libraries	Nonaktif
+Security patches	Nonaktif
+APT manual	Tetap aktif
+Catatan: Ini menghentikan automatic update melalui mekanisme APT. Jika ada updater lain seperti GNOME Software, PackageKit, atau cron-apt, mekanismenya perlu diperiksa tersendiri.
+
+Untuk server Debian dengan NVIDIA, konfigurasi ini mencegah update kernel dan driver dari APT berjalan diam-diam. Namun kamu tetap perlu melakukan security update secara manual sesekali.
+
+Saran: Jangan gunakan apt-mark hold untuk semua kernel dan driver sekaligus. Menonaktifkan automatic update lebih fleksibel karena kamu masih bisa upgrade secara manual kapan pun diperlukan.
